@@ -29,6 +29,11 @@
 
 > 所有数字来自 `eval/reports/*.json`；报告带 prompt 与数据集 SHA-256，可复现。mock 100% 只说明链路自洽，不作为模型能力结论。
 
+## 界面
+
+| 登录（员工 / 经理 / 财务三角色） | 报销单列表与状态流转 |
+|---|---|
+| ![登录页](docs/images/login.jpg) | ![报销单列表](docs/images/claims.png) |
 ## 架构
 
 ```mermaid
