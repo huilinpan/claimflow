@@ -1,0 +1,89 @@
+﻿name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Unit and API tests
+        run: python -m pytest
+
+      - name: Rules regression gate
+        run: python main.py eval --fail-under 100
+
+      - name: Table invoice rules gates
+        run: |
+          python main.py eval --mode rules --tasks eval/tasks_table.json --fail-under 100
+          python main.py eval --mode rules --tasks eval/tasks_table_v2.json --fail-under 100
+          python main.py eval --mode rules --tasks eval/tasks_table_v3.json --fail-under 100
+          python main.py eval --mode rules --tasks eval/tasks_table_v4.json --fail-under 100
+          python main.py eval --mode rules --tasks eval/tasks_table_v5.json --fail-under 100
+      - name: Dataset builders are reproducible
+        run: |
+          python eval/build_table_tasks.py
+          python eval/build_table_v2.py
+          python eval/build_table_v3.py
+          python eval/build_table_v4.py
+          python eval/build_table_v5.py
+          git diff --exit-code -- eval/tasks_table.json eval/tasks_table_v2.json eval/tasks_table_v3.json eval/tasks_table_v4.json eval/tasks_table_v5.json
+
+      - name: Multiturn rules gate
+        run: python main.py multiturn --tasks eval/tasks_multiturn.json --report-name tasks_multiturn_ci.json
+
+      - name: Multiturn API gate
+        run: python main.py multiturn --api --report-name tasks_multiturn_api_ci.json
+
+      - name: Retrieval evaluation
+        run: python main.py retrieval-eval
+
+  compose-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Compose stack
+        run: docker compose up -d --build
+
+      - name: Wait for API health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health > /tmp/health.json; then
+              cat /tmp/health.json
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose ps
+          docker compose logs --tail=200
+          exit 1
+
+      - name: Check UI and metrics
+        run: |
+          curl -fsS http://127.0.0.1:8000/ui/ > /dev/null
+          curl -fsS http://127.0.0.1:8000/metrics | grep -q "claimflow_"
+
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v
+
+
+
+
+
+

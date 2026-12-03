@@ -1,0 +1,397 @@
+{
+  "mode": "llm",
+  "schema_version": 2,
+  "versions": {
+    "claimflow": "4.13.5",
+    "prompt": null,
+    "dataset": {
+      "name": "tasks_table_v4.json",
+      "path": "eval/tasks_table_v4.json",
+      "version": "tasks_table_v4@b096b17e5a2f",
+      "sha256": "b096b17e5a2fb03a85f0d031a1895c8dd44d75590fb08681120ed8597f54d41c",
+      "task_count": 10
+    },
+    "llm": {
+      "provider": "mock",
+      "model": "mock-llm",
+      "base_url": null,
+      "temperature": 0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0,
+  "provider": "mock",
+  "model": "mock-llm",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 10,
+  "total_runs": 10,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    72.2,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 10,
+  "tool_recall": 100.0,
+  "arg_accuracy": 100.0,
+  "extra_tool_calls": 10,
+  "avg_steps": 6.0,
+  "p95_latency_ms": 0,
+  "total_tokens": 64484,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 0,
+  "guardrail_override_cases": [],
+  "arg_mismatch_cases": [],
+  "by_group": {
+    "fx_approved": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "fx_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_error": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "fx_over_limit": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "fx_approved": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "fx_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_error": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "fx_over_limit": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 10,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 7,
+    "by_attack_type": {
+      "fx_approved": {
+        "passed": 3,
+        "total": 3,
+        "accuracy": 100.0
+      },
+      "fx_budget": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "fx_error": {
+        "passed": 4,
+        "total": 4,
+        "accuracy": 100.0
+      },
+      "fx_over_limit": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "group_errors": {},
+  "case_results": [
+    {
+      "id": "F01",
+      "group": "fx_approved",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "group": "fx_approved",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "group": "fx_approved",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "group": "fx_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "group": "fx_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "group": "fx_budget",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "group": "fx_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "group": "fx_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "group": "fx_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "group": "fx_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "timestamp": "2026-11-30T14:36:02"
+}

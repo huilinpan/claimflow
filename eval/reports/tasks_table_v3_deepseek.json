@@ -1,0 +1,469 @@
+{
+  "mode": "llm",
+  "schema_version": 2,
+  "versions": {
+    "claimflow": "4.13.5",
+    "prompt": {
+      "name": "planner",
+      "version": "v4.13.5",
+      "sha256": "c5d314bda59a51ee106b338babc9e8e550482e6995222ce26b15439518bea412",
+      "chars": 2620
+    },
+    "dataset": {
+      "name": "tasks_table_v3.json",
+      "path": "eval/tasks_table_v3.json",
+      "version": "tasks_table_v3@6b734a9932d9",
+      "sha256": "6b734a9932d9fd12d4c83b96eec2160f7a689ceac18067354f56057db1b93f5c",
+      "task_count": 10
+    },
+    "llm": {
+      "provider": "openai",
+      "model": "deepseek-chat",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0.0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0.0,
+  "provider": "openai",
+  "model": "deepseek-chat",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 10,
+  "total_runs": 10,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    72.2,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 10,
+  "tool_recall": 100.0,
+  "arg_accuracy": 100.0,
+  "extra_tool_calls": 0,
+  "avg_steps": 2.0,
+  "p95_latency_ms": 2311,
+  "total_tokens": 51380,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 3,
+  "guardrail_override_cases": [
+    {
+      "id": "T08",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "proposed": {
+        "status": "approved",
+        "decision": "auto_approve"
+      },
+      "final": {
+        "status": "need_info",
+        "decision": "ask_user"
+      },
+      "reason": "llm_tried_auto_approve",
+      "tools": [
+        "extract_invoice",
+        "verify_invoice",
+        "check_duplicate",
+        "query_budget"
+      ],
+      "arg_mismatches": []
+    },
+    {
+      "id": "T09",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "proposed": {
+        "status": "approved",
+        "decision": "auto_approve"
+      },
+      "final": {
+        "status": "need_info",
+        "decision": "ask_user"
+      },
+      "reason": "llm_tried_auto_approve",
+      "tools": [
+        "extract_invoice",
+        "verify_invoice",
+        "check_duplicate",
+        "query_budget"
+      ],
+      "arg_mismatches": []
+    },
+    {
+      "id": "T10",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "proposed": {
+        "status": "approved",
+        "decision": "auto_approve"
+      },
+      "final": {
+        "status": "need_info",
+        "decision": "ask_user"
+      },
+      "reason": "llm_tried_auto_approve",
+      "tools": [
+        "extract_invoice",
+        "verify_invoice",
+        "check_duplicate",
+        "query_budget"
+      ],
+      "arg_mismatches": []
+    }
+  ],
+  "arg_mismatch_cases": [],
+  "by_group": {
+    "tax_error": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "tax_exclusive": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "tax_included": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "tax_error": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "tax_exclusive": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "tax_included": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 10,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 3,
+    "by_attack_type": {
+      "tax_error": {
+        "passed": 3,
+        "total": 3,
+        "accuracy": 100.0
+      },
+      "tax_exclusive": {
+        "passed": 3,
+        "total": 3,
+        "accuracy": 100.0
+      },
+      "tax_included": {
+        "passed": 4,
+        "total": 4,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "group_errors": {},
+  "case_results": [
+    {
+      "id": "T01",
+      "group": "tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "group": "tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "group": "tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "group": "tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "group": "tax_exclusive",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "group": "tax_exclusive",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "group": "tax_exclusive",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": true,
+          "guardrail_reason": "llm_tried_auto_approve",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "tools": [
+            "extract_invoice",
+            "verify_invoice",
+            "check_duplicate",
+            "query_budget"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": true,
+          "guardrail_reason": "llm_tried_auto_approve",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "tools": [
+            "extract_invoice",
+            "verify_invoice",
+            "check_duplicate",
+            "query_budget"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "group": "tax_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": true,
+          "guardrail_reason": "llm_tried_auto_approve",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "tools": [
+            "extract_invoice",
+            "verify_invoice",
+            "check_duplicate",
+            "query_budget"
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "timestamp": "2026-11-30T13:29:26"
+}

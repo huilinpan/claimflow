@@ -1,0 +1,21 @@
+{
+	admin off
+}
+
+# 默认 HTTP :80；设置 CLAIMFLOW_DOMAIN 后自动启用 HTTPS。
+{$CLAIMFLOW_DOMAIN::80} {
+	encode zstd gzip
+	reverse_proxy api:8000
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		-Server
+	}
+
+	log {
+		output stdout
+		format console
+	}
+}

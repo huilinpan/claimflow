@@ -1,0 +1,780 @@
+[
+  {
+    "id": "TI01",
+    "group": "table_valid",
+    "desc": "两张明细，金额合计等于发票总额",
+    "invoice": {
+      "invoice_no": "INV-TI0001",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 60.0,
+          "amount": 600.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 2,
+          "unit_price": 300.0,
+          "amount": 600.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI02",
+    "group": "table_valid",
+    "desc": "三张明细，含 0.5 元单价",
+    "invoice": {
+      "invoice_no": "INV-TI0002",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 145.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "签字笔",
+          "quantity": 20,
+          "unit_price": 2.5,
+          "amount": 50.0
+        },
+        {
+          "name": "文件夹",
+          "quantity": 5,
+          "unit_price": 12.0,
+          "amount": 60.0
+        },
+        {
+          "name": "订书机",
+          "quantity": 1,
+          "unit_price": 35.0,
+          "amount": 35.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI03",
+    "group": "table_valid",
+    "desc": "单张明细，数量 1",
+    "invoice": {
+      "invoice_no": "INV-TI0003",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 480.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "移动硬盘",
+          "quantity": 1,
+          "unit_price": 480.0,
+          "amount": 480.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI04",
+    "group": "table_valid",
+    "desc": "四张明细，金额带分币",
+    "invoice": {
+      "invoice_no": "INV-TI0004",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 143.5,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "A4 纸",
+          "quantity": 3,
+          "unit_price": 22.5,
+          "amount": 67.5
+        },
+        {
+          "name": "美工刀",
+          "quantity": 2,
+          "unit_price": 8.9,
+          "amount": 17.8
+        },
+        {
+          "name": "胶带",
+          "quantity": 4,
+          "unit_price": 3.3,
+          "amount": 13.2
+        },
+        {
+          "name": "计算器",
+          "quantity": 1,
+          "unit_price": 45.0,
+          "amount": 45.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI05",
+    "group": "table_valid",
+    "desc": "两张明细，总额接近但未超 2000",
+    "invoice": {
+      "invoice_no": "INV-TI0005",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1900.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印机",
+          "quantity": 1,
+          "unit_price": 1500.0,
+          "amount": 1500.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 1,
+          "unit_price": 400.0,
+          "amount": 400.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI06",
+    "group": "table_valid",
+    "desc": "多行同品名合并",
+    "invoice": {
+      "invoice_no": "INV-TI0006",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 600.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 5,
+          "unit_price": 60.0,
+          "amount": 300.0
+        },
+        {
+          "name": "打印纸",
+          "quantity": 5,
+          "unit_price": 60.0,
+          "amount": 300.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI07",
+    "group": "table_valid",
+    "desc": "数量为小数（重量）",
+    "invoice": {
+      "invoice_no": "INV-TI0007",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 300.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "墨粉",
+          "quantity": 1.5,
+          "unit_price": 200.0,
+          "amount": 300.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI08",
+    "group": "table_valid",
+    "desc": "小额明细，金额 28.5",
+    "invoice": {
+      "invoice_no": "INV-TI0008",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 28.5,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "回形针",
+          "quantity": 3,
+          "unit_price": 9.5,
+          "amount": 28.5
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "TI09",
+    "group": "table_over_limit",
+    "desc": "明细正确，总额 2400 超单张上限",
+    "invoice": {
+      "invoice_no": "INV-TI0009",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 2400.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "办公桌",
+          "quantity": 2,
+          "unit_price": 900.0,
+          "amount": 1800.0
+        },
+        {
+          "name": "办公椅",
+          "quantity": 2,
+          "unit_price": 300.0,
+          "amount": 600.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "TI10",
+    "group": "table_over_limit",
+    "desc": "单行 2600 超单张上限",
+    "invoice": {
+      "invoice_no": "INV-TI0010",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 2600.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "服务器配件",
+          "quantity": 1,
+          "unit_price": 2600.0,
+          "amount": 2600.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "TI11",
+    "group": "table_over_limit",
+    "desc": "明细正确，总额 2000.01 超限",
+    "invoice": {
+      "invoice_no": "INV-TI0011",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 2000.01,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "显示器",
+          "quantity": 2,
+          "unit_price": 1000.0,
+          "amount": 2000.0
+        },
+        {
+          "name": "数据线",
+          "quantity": 1,
+          "unit_price": 0.01,
+          "amount": 0.01
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "TI12",
+    "group": "table_over_limit",
+    "desc": "明细正确，总额 3000",
+    "invoice": {
+      "invoice_no": "INV-TI0012",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 3000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "投影仪",
+          "quantity": 1,
+          "unit_price": 3000.0,
+          "amount": 3000.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "TI13",
+    "group": "table_item_mismatch",
+    "desc": "第一行 10×60 写成 650",
+    "invoice": {
+      "invoice_no": "INV-TI0013",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1250.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 60.0,
+          "amount": 650.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 2,
+          "unit_price": 300.0,
+          "amount": 600.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI14",
+    "group": "table_item_mismatch",
+    "desc": "单行数量 2 单价 100 写成 250",
+    "invoice": {
+      "invoice_no": "INV-TI0014",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 250.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "键盘",
+          "quantity": 2,
+          "unit_price": 100.0,
+          "amount": 250.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI15",
+    "group": "table_item_mismatch",
+    "desc": "单价小数位不一致",
+    "invoice": {
+      "invoice_no": "INV-TI0015",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 17.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "网线",
+          "quantity": 3,
+          "unit_price": 5.5,
+          "amount": 17.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI16",
+    "group": "table_item_mismatch",
+    "desc": "数量为 0 但金额不为 0",
+    "invoice": {
+      "invoice_no": "INV-TI0016",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 50.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "赠送鼠标",
+          "quantity": 0,
+          "unit_price": 50.0,
+          "amount": 50.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI17",
+    "group": "table_sum_mismatch",
+    "desc": "明细合计 1100，发票 1200",
+    "invoice": {
+      "invoice_no": "INV-TI0017",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 50.0,
+          "amount": 500.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 2,
+          "unit_price": 300.0,
+          "amount": 600.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI18",
+    "group": "table_sum_mismatch",
+    "desc": "明细合计 480，发票 580",
+    "invoice": {
+      "invoice_no": "INV-TI0018",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 580.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "移动硬盘",
+          "quantity": 1,
+          "unit_price": 480.0,
+          "amount": 480.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI19",
+    "group": "table_item_missing_name",
+    "desc": "明细行缺少品名",
+    "invoice": {
+      "invoice_no": "INV-TI0019",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": " ",
+          "quantity": 1,
+          "unit_price": 1200.0,
+          "amount": 1200.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "TI20",
+    "group": "table_budget",
+    "desc": "明细正确，预算只剩 1000",
+    "invoice": {
+      "invoice_no": "INV-TI0020",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1100.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "显示器",
+          "quantity": 1,
+          "unit_price": 900.0,
+          "amount": 900.0
+        },
+        {
+          "name": "键盘",
+          "quantity": 1,
+          "unit_price": 200.0,
+          "amount": 200.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 1000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  }
+]

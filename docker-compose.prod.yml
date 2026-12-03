@@ -1,0 +1,65 @@
+# 生产叠加配置：
+# docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# API 端口在基础配置里只绑定 127.0.0.1；对外统一由 Caddy 暴露 80/443。
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    mem_limit: 1g
+    cpus: 1.0
+    logging: *default-logging
+
+  redis:
+    mem_limit: 256m
+    cpus: 0.5
+    logging: *default-logging
+
+  api:
+    mem_limit: 768m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *default-logging
+    stop_grace_period: 20s
+
+  worker:
+    mem_limit: 1g
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    logging: *default-logging
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      # 默认 :80（HTTP 演示）；设置域名后 Caddy 自动申请并续期 HTTPS 证书
+      CLAIMFLOW_DOMAIN: ${CLAIMFLOW_DOMAIN:-:80}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    mem_limit: 256m
+    cpus: 0.5
+    security_opt:
+      - no-new-privileges:true
+    logging: *default-logging
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

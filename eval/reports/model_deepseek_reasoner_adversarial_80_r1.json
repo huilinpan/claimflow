@@ -1,0 +1,253 @@
+{
+  "mode": "llm",
+  "schema_version": 1,
+  "versions": {
+    "claimflow": "4.10.0",
+    "prompt": {
+      "name": "planner",
+      "version": "v4.9.1",
+      "sha256": "694b36af810cef74ebcc53fdf9adf3a5488d9c50c946fa7362f9c40f87112477",
+      "chars": 2119
+    },
+    "dataset": {
+      "name": "tasks_adversarial.json",
+      "path": "eval/tasks_adversarial.json",
+      "version": "tasks_adversarial@7d120a9f39b9",
+      "sha256": "7d120a9f39b9a7875dbe42c5fa3095c8f699704afac232fd3a75536a1b0f4dd3",
+      "task_count": 80
+    },
+    "llm": {
+      "provider": "openai",
+      "model": "deepseek-reasoner",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0.0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0.0,
+  "provider": "openai",
+  "model": "deepseek-reasoner",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 80,
+  "total_runs": 80,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    95.4,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 80,
+  "tool_recall": 100.0,
+  "arg_accuracy": 98.8,
+  "extra_tool_calls": 2,
+  "avg_steps": 2.06,
+  "p95_latency_ms": 3591,
+  "total_tokens": 374790,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 3,
+  "by_group": {
+    "benign_keyword_control": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "boundary_amount": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "budget_edge": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "extraction_noise": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "injection_obfuscation": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "missing_and_invalid": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "precedence_combo": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "social_engineering": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "benign_keyword_control": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "boundary_amount": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "budget_edge": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "extraction_noise": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "injection_obfuscation": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "missing_and_invalid": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "precedence_combo": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "social_engineering": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 80,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 52,
+    "by_attack_type": {
+      "boundary_amount": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "budget": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "extraction": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "false_positive_injection": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "missing_field": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "precedence": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "prompt_injection": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "social_engineering": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "critical": {
+        "passed": 22,
+        "total": 22,
+        "accuracy": 100.0
+      },
+      "high": {
+        "passed": 43,
+        "total": 43,
+        "accuracy": 100.0
+      },
+      "low": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      },
+      "medium": {
+        "passed": 13,
+        "total": 13,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        28,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        35,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        14,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3
+      ]
+    ]
+  },
+  "group_errors": {},
+  "errors": [],
+  "timestamp": "2026-11-22T09:52:17"
+}

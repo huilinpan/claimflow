@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+claimflow.db
+claimflow.db-journal
+claimflow.db-wal
+claimflow.db-shm
+*.log
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+pytest-cache-files-*/
+backups/
+# 异步评测任务产生的用例报告（测试/演示产物，不是指标证据）
+eval/reports/api_*.json

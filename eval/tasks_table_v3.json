@@ -1,0 +1,396 @@
+[
+  {
+    "id": "T01",
+    "group": "tax_included",
+    "desc": "单行含税 1000，13% 税额 115.04",
+    "invoice": {
+      "invoice_no": "INV-TX0001",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 0.13,
+          "tax_amount": 115.04
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T02",
+    "group": "tax_included",
+    "desc": "两行 6% + 13% 含税合计 1000",
+    "invoice": {
+      "invoice_no": "INV-TX0002",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "复印纸",
+          "quantity": 60,
+          "unit_price": 10.0,
+          "amount": 600.0,
+          "tax_rate": 0.06,
+          "tax_amount": 33.96
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 4,
+          "unit_price": 100.0,
+          "amount": 400.0,
+          "tax_rate": 0.13,
+          "tax_amount": 46.02
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T03",
+    "group": "tax_included",
+    "desc": "含税 99.99，税额按分币四舍五入",
+    "invoice": {
+      "invoice_no": "INV-TX0003",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 99.99,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "墨盒",
+          "quantity": 1,
+          "unit_price": 99.99,
+          "amount": 99.99,
+          "tax_rate": 0.13,
+          "tax_amount": 11.5
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T04",
+    "group": "tax_included",
+    "desc": "一行含税 500 + 一行无税率 300",
+    "invoice": {
+      "invoice_no": "INV-TX0004",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 800.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 5,
+          "unit_price": 100.0,
+          "amount": 500.0,
+          "tax_rate": 0.06,
+          "tax_amount": 28.3
+        },
+        {
+          "name": "文件夹",
+          "quantity": 10,
+          "unit_price": 30.0,
+          "amount": 300.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T05",
+    "group": "tax_exclusive",
+    "desc": "不含税 1000 + 13% 税 = 1130",
+    "invoice": {
+      "invoice_no": "INV-TX0005",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1130.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 0.13,
+          "tax_amount": 130.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T06",
+    "group": "tax_exclusive",
+    "desc": "两行不含税 500×6% + 700×13% = 1321",
+    "invoice": {
+      "invoice_no": "INV-TX0006",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1321.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "复印纸",
+          "quantity": 5,
+          "unit_price": 100.0,
+          "amount": 500.0,
+          "tax_rate": 0.06,
+          "tax_amount": 30.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 7,
+          "unit_price": 100.0,
+          "amount": 700.0,
+          "tax_rate": 0.13,
+          "tax_amount": 91.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T07",
+    "group": "tax_exclusive",
+    "desc": "不含税 1000，只给税率不给税额，自动算 130",
+    "invoice": {
+      "invoice_no": "INV-TX0007",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1130.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 0.13
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "T08",
+    "group": "tax_error",
+    "desc": "含税发票税额写成 100（应为 115.04）",
+    "invoice": {
+      "invoice_no": "INV-TX0008",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 0.13,
+          "tax_amount": 100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "T09",
+    "group": "tax_error",
+    "desc": "不含税发票总额漏掉税额（1000 应为 1130）",
+    "invoice": {
+      "invoice_no": "INV-TX0009",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 0.13,
+          "tax_amount": 130.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "T10",
+    "group": "tax_error",
+    "desc": "税率 1.3 超出 0–1",
+    "invoice": {
+      "invoice_no": "INV-TX0010",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 100.0,
+          "amount": 1000.0,
+          "tax_rate": 1.3
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  }
+]

@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: claimflow
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CLAIMFLOW_ENV
+        value: production
+      # Render 自动生成 32 字节以上随机串，满足 auth.validate_secret 的最小长度要求
+      - key: CLAIMFLOW_JWT_SECRET
+        generateValue: true
+      # 部署时在 Render 控制台填写演示密码（默认 demo123 仅用于本地）
+      - key: CLAIMFLOW_DEMO_PASSWORD
+        sync: false
+      # 容器内 /app 可写，但报告放临时目录更稳（免费实例重启即清空）
+      - key: CLAIMFLOW_REPORT_DIR
+        value: /tmp/claimflow-reports

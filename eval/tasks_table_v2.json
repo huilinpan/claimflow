@@ -1,0 +1,408 @@
+[
+  {
+    "id": "D01",
+    "group": "discount_valid",
+    "desc": "明细 1200 + 折扣 -100 = 1100",
+    "invoice": {
+      "invoice_no": "INV-D0001",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1100.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 120.0,
+          "amount": 1200.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "D02",
+    "group": "discount_valid",
+    "desc": "两行 600+600，折扣 -50 = 1150",
+    "invoice": {
+      "invoice_no": "INV-D0002",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1150.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 60.0,
+          "amount": 600.0
+        },
+        {
+          "name": "硒鼓",
+          "quantity": 2,
+          "unit_price": 300.0,
+          "amount": 600.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -50.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "D03",
+    "group": "discount_valid",
+    "desc": "kind=折扣 写法，-20 后 980",
+    "invoice": {
+      "invoice_no": "INV-D0003",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 980.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "墨盒",
+          "quantity": 2,
+          "unit_price": 500.0,
+          "amount": 1000.0
+        },
+        {
+          "name": "折扣",
+          "kind": "折扣",
+          "amount": -20.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "D04",
+    "group": "discount_valid",
+    "desc": "折扣 -0.01，1500 变 1499.99",
+    "invoice": {
+      "invoice_no": "INV-D0004",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1499.99,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "办公桌",
+          "quantity": 1,
+          "unit_price": 1500.0,
+          "amount": 1500.0
+        },
+        {
+          "name": "分币优惠",
+          "discount": true,
+          "amount": -0.01
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "D05",
+    "group": "discount_error",
+    "desc": "折扣金额写成正数",
+    "invoice": {
+      "invoice_no": "INV-D0005",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1300.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 120.0,
+          "amount": 1200.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": 100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "D06",
+    "group": "discount_error",
+    "desc": "折扣行缺少品名",
+    "invoice": {
+      "invoice_no": "INV-D0006",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1100.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 120.0,
+          "amount": 1200.0
+        },
+        {
+          "name": " ",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "D07",
+    "group": "discount_error",
+    "desc": "折扣后合计 1100 与发票 1200 不一致",
+    "invoice": {
+      "invoice_no": "INV-D0007",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "打印纸",
+          "quantity": 10,
+          "unit_price": 120.0,
+          "amount": 1200.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "D08",
+    "group": "discount_over_limit",
+    "desc": "折扣后仍超限 2400",
+    "invoice": {
+      "invoice_no": "INV-D0008",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 2400.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "办公桌",
+          "quantity": 2,
+          "unit_price": 1250.0,
+          "amount": 2500.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "D09",
+    "group": "discount_boundary",
+    "desc": "折扣后刚好 2000，不超限",
+    "invoice": {
+      "invoice_no": "INV-D0009",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 2000.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "显示器",
+          "quantity": 2,
+          "unit_price": 1050.0,
+          "amount": 2100.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "D10",
+    "group": "discount_budget",
+    "desc": "折扣后 1050，仍超预算 1000",
+    "invoice": {
+      "invoice_no": "INV-D0010",
+      "invoice_date": "2026-11-01",
+      "seller": "某办公用品有限公司",
+      "amount": 1050.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "items": [
+        {
+          "name": "显示器",
+          "quantity": 1,
+          "unit_price": 1100.0,
+          "amount": 1100.0
+        },
+        {
+          "name": "整单折扣",
+          "discount": true,
+          "amount": -50.0
+        }
+      ]
+    },
+    "reason": "采购办公用品与耗材",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 1000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  }
+]

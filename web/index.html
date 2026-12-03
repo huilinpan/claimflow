@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimFlow · 审批工作台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="login-view" class="login-shell">
+    <section class="login-card">
+      <div class="brand">
+        <span class="brand-mark">CF</span>
+        <div>
+          <strong>ClaimFlow</strong>
+          <span>企业费用报销审批 Agent</span>
+        </div>
+      </div>
+      <h1>审批工作台</h1>
+      <p class="muted">登录后查看报销单、Agent 决策依据与审计记录；经理 / 财务可执行人工审批。</p>
+
+      <div class="account-picker" role="group" aria-label="选择演示账号">
+        <button type="button" class="account" data-user="u_emp" data-name="陈晨">
+          <span class="avatar">陈</span>
+          <span><strong>陈晨</strong><small>员工 · 只看自己的单</small></span>
+        </button>
+        <button type="button" class="account" data-user="u_mgr" data-name="林经理">
+          <span class="avatar">林</span>
+          <span><strong>林经理</strong><small>经理 · 可审批</small></span>
+        </button>
+        <button type="button" class="account" data-user="u_fin" data-name="周财务">
+          <span class="avatar">周</span>
+          <span><strong>周财务</strong><small>财务 · 可审批</small></span>
+        </button>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <label for="password">密码</label>
+        <div class="password-row">
+          <input id="password" type="password" value="demo123" autocomplete="current-password" required>
+          <button class="btn primary" type="submit" id="login-btn">登录</button>
+        </div>
+        <p class="hint">演示密码 <code>demo123</code>，可用 CLAIMFLOW_DEMO_PASSWORD 覆盖。</p>
+      </form>
+      <p id="login-error" class="form-error" role="alert"></p>
+    </section>
+    <footer class="login-foot">合成数据演示 · 不包含真实企业或个人信息</footer>
+  </div>
+
+  <div id="app-view" class="app" hidden>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">CF</span>
+        <div>
+          <strong>ClaimFlow</strong>
+          <span>审批工作台</span>
+        </div>
+      </div>
+      <div class="user-box">
+        <span class="avatar small" id="user-avatar">·</span>
+        <div class="user-meta">
+          <strong id="user-name">·</strong>
+          <small id="user-role">·</small>
+        </div>
+        <button class="btn ghost" id="logout-btn" type="button">退出</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="page-head">
+        <div>
+          <h1>报销单</h1>
+          <p class="muted" id="scope-hint">按状态筛选并查看决策依据。</p>
+        </div>
+        <button class="btn ghost" id="refresh-btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.7M20 4v7h-7"/></svg>
+          刷新
+        </button>
+      </section>
+
+      <section class="stats" id="stats" aria-label="状态统计"></section>
+
+      <section class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="search" type="search" placeholder="搜索单号 / 发票号 / 申请人" autocomplete="off">
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="按状态筛选"></div>
+      </section>
+
+      <section class="table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>报销单</th>
+                <th>发票</th>
+                <th class="num">金额</th>
+                <th>申请人</th>
+                <th>项目</th>
+                <th>状态</th>
+                <th>更新时间</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="claims-body"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty" hidden>
+          <strong>还没有报销单</strong>
+          <p class="muted">先在项目目录运行 <code>python main.py demo</code> 生成演示数据，或通过 <code>POST /claims</code> 提交一张。</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="drawer-mask" class="drawer-mask" hidden></div>
+    <aside id="drawer" class="drawer" aria-hidden="true" aria-label="报销单详情">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">报销单详情</span>
+          <h2 id="detail-id">·</h2>
+        </div>
+        <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

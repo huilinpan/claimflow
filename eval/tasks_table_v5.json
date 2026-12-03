@@ -1,0 +1,401 @@
+[
+  {
+    "id": "V01",
+    "group": "fx_tax_included",
+    "desc": "USD 200 含税 13%，税额 23.01",
+    "invoice": {
+      "invoice_no": "INV-FX50001",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 200.0,
+          "amount": 200.0,
+          "tax_rate": 0.13,
+          "tax_amount": 23.01
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "V02",
+    "group": "fx_tax_included",
+    "desc": "EUR 100 含税 6%，税额 5.66",
+    "invoice": {
+      "invoice_no": "INV-FX50002",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 100.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "EUR",
+      "exchange_rate": 7.8,
+      "items": [
+        {
+          "name": "Support",
+          "quantity": 1,
+          "unit_price": 100.0,
+          "amount": 100.0,
+          "tax_rate": 0.06,
+          "tax_amount": 5.66
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "V03",
+    "group": "fx_tax_exclusive",
+    "desc": "USD 不含税 200 + 13% 税 26 = 226",
+    "invoice": {
+      "invoice_no": "INV-FX50003",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 226.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 200.0,
+          "amount": 200.0,
+          "tax_rate": 0.13,
+          "tax_amount": 26.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "V04",
+    "group": "fx_tax_exclusive",
+    "desc": "EUR 不含税 100 + 6% 税 6 = 106",
+    "invoice": {
+      "invoice_no": "INV-FX50004",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 106.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "EUR",
+      "exchange_rate": 7.8,
+      "items": [
+        {
+          "name": "Support",
+          "quantity": 1,
+          "unit_price": 100.0,
+          "amount": 100.0,
+          "tax_rate": 0.06,
+          "tax_amount": 6.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "V05",
+    "group": "fx_discount",
+    "desc": "USD 300 - 折扣 50 = 250",
+    "invoice": {
+      "invoice_no": "INV-FX50005",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 250.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 300.0,
+          "amount": 300.0
+        },
+        {
+          "name": "Discount",
+          "discount": true,
+          "amount": -50.0
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "approved",
+    "expect_decision": "auto_approve"
+  },
+  {
+    "id": "V06",
+    "group": "fx_discount_over_limit",
+    "desc": "EUR 400 - 折扣 100 = 300，折算 2340 超限",
+    "invoice": {
+      "invoice_no": "INV-FX50006",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 300.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "EUR",
+      "exchange_rate": 7.8,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 400.0,
+          "amount": 400.0
+        },
+        {
+          "name": "Discount",
+          "discount": true,
+          "amount": -100.0
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "V07",
+    "group": "fx_tax_over_limit",
+    "desc": "USD 不含税 300 + 13% 税 39 = 339，折算 2440.80 超限",
+    "invoice": {
+      "invoice_no": "INV-FX50007",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 339.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 300.0,
+          "amount": 300.0,
+          "tax_rate": 0.13,
+          "tax_amount": 39.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "V08",
+    "group": "fx_tax_error",
+    "desc": "USD 含税 200，税额写成 100",
+    "invoice": {
+      "invoice_no": "INV-FX50008",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 200.0,
+          "amount": 200.0,
+          "tax_rate": 0.13,
+          "tax_amount": 100.0
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  },
+  {
+    "id": "V09",
+    "group": "fx_budget",
+    "desc": "USD 不含税 100 + 13% 税 13 = 113，折算 813.60 超预算",
+    "invoice": {
+      "invoice_no": "INV-FX50009",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 113.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 100.0,
+          "amount": 100.0,
+          "tax_rate": 0.13,
+          "tax_amount": 13.0
+        }
+      ],
+      "tax_included": false
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 500.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "pending_approval",
+    "expect_decision": "manual_review"
+  },
+  {
+    "id": "V10",
+    "group": "fx_tax_error",
+    "desc": "USD 含税，税率 1.3 越界",
+    "invoice": {
+      "invoice_no": "INV-FX50010",
+      "invoice_date": "2026-11-01",
+      "seller": "某海外供应商",
+      "amount": 200.0,
+      "tax_no": "913100001234567890",
+      "scenario": "normal",
+      "currency": "USD",
+      "exchange_rate": 7.2,
+      "items": [
+        {
+          "name": "License",
+          "quantity": 1,
+          "unit_price": 200.0,
+          "amount": 200.0,
+          "tax_rate": 1.3
+        }
+      ]
+    },
+    "reason": "采购海外软件授权",
+    "project": "P001",
+    "budget": {
+      "found": true,
+      "amount": 50000.0,
+      "used": 12000.0,
+      "frozen": 0.0,
+      "remaining": 38000.0,
+      "enough": true
+    },
+    "verify_error": null,
+    "duplicate": null,
+    "expect_status": "need_info",
+    "expect_decision": "ask_user"
+  }
+]

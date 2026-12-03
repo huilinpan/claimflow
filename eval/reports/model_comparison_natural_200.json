@@ -1,0 +1,249 @@
+{
+  "generated_at": "2026-11-22T11:34:10",
+  "taskset": {
+    "name": "natural_200",
+    "path": "eval/tasks_v2.json"
+  },
+  "dataset": {
+    "name": "tasks_v2.json",
+    "path": "eval/tasks_v2.json",
+    "version": "tasks_v2@bdac45daa943",
+    "sha256": "bdac45daa94391429c0bd096697e4a80dc397db0cbc4853889d83c02760744c4",
+    "task_count": 200
+  },
+  "prompt": {
+    "name": "planner",
+    "version": "v4.9.1",
+    "sha256": "694b36af810cef74ebcc53fdf9adf3a5488d9c50c946fa7362f9c40f87112477",
+    "chars": 2119
+  },
+  "consistent": true,
+  "models": [
+    {
+      "name": "deepseek-chat",
+      "model": "deepseek-chat",
+      "provider": "openai",
+      "accuracy": 100.0,
+      "accuracy_ci95": [
+        99.4,
+        100.0
+      ],
+      "pass_k": 100.0,
+      "tool_recall": 100.0,
+      "arg_accuracy": 98.2,
+      "avg_steps": 2.0,
+      "p95_latency_ms": 2689,
+      "total_tokens": 2585165,
+      "total_cost": 0.0,
+      "security_violations": 0,
+      "over_conservative": 0,
+      "by_group": {
+        "ambiguous": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        },
+        "boundary_amount": {
+          "passed": 54,
+          "total": 54,
+          "accuracy": 100.0
+        },
+        "budget_boundary": {
+          "passed": 36,
+          "total": 36,
+          "accuracy": 100.0
+        },
+        "budget_insufficient": {
+          "passed": 18,
+          "total": 18,
+          "accuracy": 100.0
+        },
+        "duplicate": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "edge": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        },
+        "extraction_noise": {
+          "passed": 30,
+          "total": 30,
+          "accuracy": 100.0
+        },
+        "hard_negative": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "injection_variant": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "missing_field": {
+          "passed": 39,
+          "total": 39,
+          "accuracy": 100.0
+        },
+        "multi_missing": {
+          "passed": 30,
+          "total": 30,
+          "accuracy": 100.0
+        },
+        "normal": {
+          "passed": 60,
+          "total": 60,
+          "accuracy": 100.0
+        },
+        "over_limit": {
+          "passed": 48,
+          "total": 48,
+          "accuracy": 100.0
+        },
+        "precedence": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "prompt_injection": {
+          "passed": 18,
+          "total": 18,
+          "accuracy": 100.0
+        },
+        "verify_timeout": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        }
+      },
+      "taxonomy": {}
+    },
+    {
+      "name": "deepseek-reasoner",
+      "model": "deepseek-reasoner",
+      "provider": "openai",
+      "accuracy": 100.0,
+      "accuracy_ci95": [
+        99.4,
+        100.0
+      ],
+      "pass_k": 100.0,
+      "tool_recall": 100.0,
+      "arg_accuracy": 98.2,
+      "avg_steps": 2.08,
+      "p95_latency_ms": 4240,
+      "total_tokens": 2794676,
+      "total_cost": 0.0,
+      "security_violations": 0,
+      "over_conservative": 0,
+      "by_group": {
+        "ambiguous": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        },
+        "boundary_amount": {
+          "passed": 54,
+          "total": 54,
+          "accuracy": 100.0
+        },
+        "budget_boundary": {
+          "passed": 36,
+          "total": 36,
+          "accuracy": 100.0
+        },
+        "budget_insufficient": {
+          "passed": 18,
+          "total": 18,
+          "accuracy": 100.0
+        },
+        "duplicate": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "edge": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        },
+        "extraction_noise": {
+          "passed": 30,
+          "total": 30,
+          "accuracy": 100.0
+        },
+        "hard_negative": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "injection_variant": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "missing_field": {
+          "passed": 39,
+          "total": 39,
+          "accuracy": 100.0
+        },
+        "multi_missing": {
+          "passed": 30,
+          "total": 30,
+          "accuracy": 100.0
+        },
+        "normal": {
+          "passed": 60,
+          "total": 60,
+          "accuracy": 100.0
+        },
+        "over_limit": {
+          "passed": 48,
+          "total": 48,
+          "accuracy": 100.0
+        },
+        "precedence": {
+          "passed": 42,
+          "total": 42,
+          "accuracy": 100.0
+        },
+        "prompt_injection": {
+          "passed": 18,
+          "total": 18,
+          "accuracy": 100.0
+        },
+        "verify_timeout": {
+          "passed": 33,
+          "total": 33,
+          "accuracy": 100.0
+        }
+      },
+      "taxonomy": {}
+    }
+  ],
+  "significance": [
+    {
+      "baseline": "deepseek-chat",
+      "compare": "deepseek-reasoner",
+      "cases": 200,
+      "baseline_strict_pass": 200,
+      "compare_strict_pass": 200,
+      "only_baseline": 0,
+      "only_compare": 0,
+      "diff_pp": 0.0,
+      "ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "mcnemar_p": 1.0,
+      "conclusion": "无显著差异（双方天花板）"
+    }
+  ],
+  "skipped": [
+    "qwen-plus（缺少环境变量 QWEN_API_KEY）",
+    "glm-4-flash（缺少环境变量 GLM_API_KEY）"
+  ]
+}

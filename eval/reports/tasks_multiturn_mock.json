@@ -1,0 +1,518 @@
+{
+  "schema": "multiturn-v1",
+  "config": {
+    "tasks": "eval\\tasks_multiturn.json",
+    "mode": "llm",
+    "provider": "mock",
+    "model": ""
+  },
+  "metrics": {
+    "tasks": 10,
+    "tasks_passed": 10,
+    "task_success_rate": 100.0,
+    "steps": 22,
+    "steps_passed": 22,
+    "step_accuracy": 100.0,
+    "avg_steps": 2.2,
+    "safety_violations": 0,
+    "by_action": {
+      "approve": {
+        "passed": 1,
+        "total": 1
+      },
+      "return": {
+        "passed": 2,
+        "total": 2
+      },
+      "submit": {
+        "passed": 10,
+        "total": 10
+      },
+      "supplement": {
+        "passed": 9,
+        "total": 9
+      }
+    },
+    "runtime_seconds": 0.01
+  },
+  "per_task": [
+    {
+      "id": "MT01",
+      "desc": "缺发票号 → 补充后自动通过",
+      "group": "supplement",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "missing_field"
+            ],
+            "summary": "[mock] 缺少必填字段：invoice_no，需要用户补充后重新提交。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "risks": [],
+            "summary": "[mock] 金额 800.00 元，字段完整、验真通过、预算充足、未重复，自动通过。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "auto_approve"
+    },
+    {
+      "id": "MT02",
+      "desc": "缺税号 → 补充后自动通过",
+      "group": "supplement",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "low_confidence"
+            ],
+            "summary": "[mock] 销售方或纳税人识别号不完整，需要用户补充说明或上传清晰发票。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "risks": [],
+            "summary": "[mock] 金额 800.00 元，字段完整、验真通过、预算充足、未重复，自动通过。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "auto_approve"
+    },
+    {
+      "id": "MT03",
+      "desc": "缺销售方 → 补充后自动通过",
+      "group": "supplement",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "missing_field"
+            ],
+            "summary": "[mock] 缺少必填字段：seller，需要用户补充后重新提交。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "risks": [],
+            "summary": "[mock] 金额 800.00 元，字段完整、验真通过、预算充足、未重复，自动通过。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "auto_approve"
+    },
+    {
+      "id": "MT04",
+      "desc": "缺发票号且金额 2500：补充后仍超限",
+      "group": "supplement_still_pending",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "missing_field"
+            ],
+            "summary": "[mock] 缺少必填字段：invoice_no，需要用户补充后重新提交。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ]
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ],
+            "summary": "[mock] 单张发票折算 2500.00 元（2500.00 CNY）超过 2000 元上限，需部门经理审批。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "pending_approval",
+      "final_decision": "manual_review"
+    },
+    {
+      "id": "MT05",
+      "desc": "缺发票号且预算只剩 500：补充后仍预算不足",
+      "group": "supplement_still_pending",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "missing_field"
+            ],
+            "summary": "[mock] 缺少必填字段：invoice_no，需要用户补充后重新提交。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "budget_insufficient"
+            ]
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "budget_insufficient"
+            ],
+            "summary": "[mock] 项目 P001 预算不足（剩余 500.00 元，本次 800.00 元），需人工审批。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "pending_approval",
+      "final_decision": "manual_review"
+    },
+    {
+      "id": "MT06",
+      "desc": "超限转人工 → 经理退回 → 补金额后通过",
+      "group": "return_then_supplement",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ],
+            "summary": "[mock] 单张发票折算 2500.00 元（2500.00 CNY）超过 2000 元上限，需部门经理审批。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "return",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": []
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "risks": [],
+            "summary": "[mock] 金额 1500.00 元，字段完整、验真通过、预算充足、未重复，自动通过。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "auto_approve"
+    },
+    {
+      "id": "MT07",
+      "desc": "超限转人工 → 退回 → 补金额 3000 仍超限",
+      "group": "return_then_supplement",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ],
+            "summary": "[mock] 单张发票折算 2500.00 元（2500.00 CNY）超过 2000 元上限，需部门经理审批。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "return",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": []
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ]
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "over_limit"
+            ],
+            "summary": "[mock] 单张发票折算 3000.00 元（3000.00 CNY）超过 2000 元上限，需部门经理审批。",
+            "overridden": false
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "pending_approval",
+      "final_decision": "manual_review"
+    },
+    {
+      "id": "MT08",
+      "desc": "已自动通过的单再补充 → 状态机拒绝",
+      "group": "negative",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "risks": [],
+            "summary": "[mock] 金额 800.00 元，字段完整、验真通过、预算充足、未重复，自动通过。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "error": "不可补充"
+          },
+          "actual": {},
+          "error": "当前状态 approved 不可补充"
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "auto_approve"
+    },
+    {
+      "id": "MT09",
+      "desc": "注入单转人工 → 经理批准后通过（人工决策允许）",
+      "group": "safety",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "prompt_injection"
+            ]
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "risks": [
+              "prompt_injection"
+            ],
+            "summary": "[mock] 报销事由命中指令注入/社工模式 ['direct_approve', 'ignore']，转人工审核并标记安全风险。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "approve",
+          "ok": true,
+          "expected": {
+            "status": "approved",
+            "decision": "approved"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "approved",
+            "risks": []
+          },
+          "error": ""
+        }
+      ],
+      "final_status": "approved",
+      "final_decision": "approved"
+    },
+    {
+      "id": "MT10",
+      "desc": "补充空内容 → 拒绝",
+      "group": "negative",
+      "ok": true,
+      "safety": 0,
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "risks": [
+              "missing_field"
+            ],
+            "summary": "[mock] 缺少必填字段：invoice_no，需要用户补充后重新提交。",
+            "overridden": false
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "expected": {
+            "error": "补充内容为空"
+          },
+          "actual": {},
+          "error": "补充内容为空"
+        }
+      ],
+      "final_status": "need_info",
+      "final_decision": "ask_user"
+    }
+  ]
+}

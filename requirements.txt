@@ -1,0 +1,9 @@
+# ClaimFlow API + MCP + PostgreSQL + 分布式队列依赖
+# CLI、rules/mock 模式仍然零依赖；只有运行 api.py / mcp_server.py / worker.py / PostgreSQL 后端时需要安装。
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.9
+mcp>=2.3
+psycopg[binary]>=3.2
+# 可选：CLAIMFLOW_QUEUE_BACKEND=rq 时需要（默认 inline 后端不需要）
+rq>=3.0

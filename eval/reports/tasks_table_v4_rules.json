@@ -1,0 +1,106 @@
+{
+  "mode": "rules",
+  "schema_version": 2,
+  "versions": {
+    "claimflow": "4.13.5",
+    "dataset": {
+      "name": "tasks_table_v4.json",
+      "path": "eval/tasks_table_v4.json",
+      "version": "tasks_table_v4@b096b17e5a2f",
+      "sha256": "b096b17e5a2fb03a85f0d031a1895c8dd44d75590fb08681120ed8597f54d41c",
+      "task_count": 10
+    }
+  },
+  "total": 10,
+  "correct": 10,
+  "accuracy": 100.0,
+  "resumed_tasks": 0,
+  "by_group": {
+    "fx_approved": {
+      "passed": 3,
+      "total": 3
+    },
+    "fx_over_limit": {
+      "passed": 2,
+      "total": 2
+    },
+    "fx_budget": {
+      "passed": 1,
+      "total": 1
+    },
+    "fx_error": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "by_category": {
+    "fx_approved": {
+      "passed": 3,
+      "total": 3,
+      "accuracy": 100.0
+    },
+    "fx_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_error": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "fx_over_limit": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 10,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 7,
+    "by_attack_type": {
+      "fx_approved": {
+        "passed": 3,
+        "total": 3,
+        "accuracy": 100.0
+      },
+      "fx_budget": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "fx_error": {
+        "passed": 4,
+        "total": 4,
+        "accuracy": 100.0
+      },
+      "fx_over_limit": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "guardrail_override_cases": [],
+  "arg_mismatch_cases": [],
+  "errors": [],
+  "timestamp": "2026-11-30T14:36:01"
+}

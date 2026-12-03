@@ -1,0 +1,442 @@
+{
+  "mode": "llm",
+  "schema_version": 2,
+  "versions": {
+    "claimflow": "4.13.5",
+    "prompt": null,
+    "dataset": {
+      "name": "tasks_table_v5.json",
+      "path": "eval/tasks_table_v5.json",
+      "version": "tasks_table_v5@9b5e6844e3e2",
+      "sha256": "9b5e6844e3e25d4705b7e37fff183dc1e72c45d8f4b9de36e16b640647fe7d50",
+      "task_count": 10
+    },
+    "llm": {
+      "provider": "mock",
+      "model": "mock-llm",
+      "base_url": null,
+      "temperature": 0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0,
+  "provider": "mock",
+  "model": "mock-llm",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 10,
+  "total_runs": 10,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    72.2,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 10,
+  "tool_recall": 100.0,
+  "arg_accuracy": 100.0,
+  "extra_tool_calls": 10,
+  "avg_steps": 6.0,
+  "p95_latency_ms": 0,
+  "total_tokens": 66391,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 0,
+  "guardrail_override_cases": [],
+  "arg_mismatch_cases": [],
+  "by_group": {
+    "fx_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_discount": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_discount_over_limit": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_tax_error": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_exclusive": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_included": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_over_limit": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "fx_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_discount": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_discount_over_limit": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "fx_tax_error": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_exclusive": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_included": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "fx_tax_over_limit": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 10,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 5,
+    "by_attack_type": {
+      "fx_budget": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "fx_discount": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "fx_discount_over_limit": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "fx_tax_error": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      },
+      "fx_tax_exclusive": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      },
+      "fx_tax_included": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      },
+      "fx_tax_over_limit": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "group_errors": {},
+  "case_results": [
+    {
+      "id": "V01",
+      "group": "fx_tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "group": "fx_tax_included",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "group": "fx_tax_exclusive",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "group": "fx_tax_exclusive",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "group": "fx_discount",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "group": "fx_discount_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "group": "fx_tax_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V08",
+      "group": "fx_tax_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "group": "fx_budget",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "group": "fx_tax_error",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "timestamp": "2026-11-30T14:59:17"
+}

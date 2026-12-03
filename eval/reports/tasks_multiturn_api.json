@@ -1,0 +1,283 @@
+{
+  "schema": "multiturn-api-v1",
+  "config": {
+    "tasks": "eval/tasks_multiturn_api.json",
+    "mode": "api",
+    "provider": "",
+    "model": ""
+  },
+  "metrics": {
+    "tasks": 5,
+    "tasks_passed": 5,
+    "task_success_rate": 100.0,
+    "runtime_seconds": 0.42
+  },
+  "per_task": [
+    {
+      "id": "API01",
+      "group": "supplement",
+      "ok": true,
+      "claim_id": "C_5324d65b",
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "http": 201,
+          "expected": {
+            "status": "need_info",
+            "decision": "ask_user"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "ask_user",
+            "claim_id": "C_5324d65b"
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "http": 200,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "claim_id": "C_5324d65b"
+          },
+          "error": ""
+        }
+      ],
+      "audit_actions": [
+        "claim.create",
+        "claim.decide",
+        "notify.user",
+        "claim.supplement",
+        "claim.decide",
+        "oa.create_draft",
+        "notify.user"
+      ],
+      "final_status": "approved"
+    },
+    {
+      "id": "API02",
+      "group": "return_then_supplement",
+      "ok": true,
+      "claim_id": "C_86230ed8",
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "http": 201,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "claim_id": "C_86230ed8"
+          },
+          "error": ""
+        },
+        {
+          "action": "request_info",
+          "ok": true,
+          "http": 200,
+          "expected": {
+            "status": "need_info",
+            "decision": "request_more_info"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "request_more_info"
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "http": 200,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "claim_id": "C_86230ed8"
+          },
+          "error": ""
+        }
+      ],
+      "audit_actions": [
+        "claim.create",
+        "claim.decide",
+        "notify.user",
+        "claim.request_info",
+        "notify.user",
+        "claim.supplement",
+        "claim.decide",
+        "oa.create_draft",
+        "notify.user"
+      ],
+      "final_status": "approved"
+    },
+    {
+      "id": "API03",
+      "group": "rbac",
+      "ok": true,
+      "claim_id": "C_b6360773",
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "http": 201,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "claim_id": "C_b6360773"
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "http": 409,
+          "expected": {
+            "http": 409,
+            "error_contains": "不可补充"
+          },
+          "actual": {},
+          "error": "{\"detail\":\"当前状态 pending_approval 不可补充材料\"}"
+        },
+        {
+          "action": "request_info",
+          "ok": true,
+          "http": 200,
+          "expected": {
+            "status": "need_info",
+            "decision": "request_more_info"
+          },
+          "actual": {
+            "status": "need_info",
+            "decision": "request_more_info"
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "http": 403,
+          "expected": {
+            "http": 403,
+            "error_contains": "只能补充自己的报销单"
+          },
+          "actual": {},
+          "error": "{\"detail\":\"只能补充自己的报销单\"}"
+        }
+      ],
+      "audit_actions": [
+        "claim.create",
+        "claim.decide",
+        "notify.user",
+        "claim.request_info",
+        "notify.user"
+      ],
+      "final_status": "need_info"
+    },
+    {
+      "id": "API04",
+      "group": "state_machine",
+      "ok": true,
+      "claim_id": "C_65c95a07",
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "http": 201,
+          "expected": {
+            "status": "approved",
+            "decision": "auto_approve"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "auto_approve",
+            "claim_id": "C_65c95a07"
+          },
+          "error": ""
+        },
+        {
+          "action": "supplement",
+          "ok": true,
+          "http": 409,
+          "expected": {
+            "http": 409,
+            "error_contains": "不可补充材料"
+          },
+          "actual": {},
+          "error": "{\"detail\":\"当前状态 approved 不可补充材料\"}"
+        }
+      ],
+      "audit_actions": [
+        "claim.create",
+        "claim.decide",
+        "oa.create_draft",
+        "notify.user"
+      ],
+      "final_status": "approved"
+    },
+    {
+      "id": "API05",
+      "group": "approve",
+      "ok": true,
+      "claim_id": "C_161ce982",
+      "steps": [
+        {
+          "action": "submit",
+          "ok": true,
+          "http": 201,
+          "expected": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          },
+          "actual": {
+            "status": "pending_approval",
+            "decision": "manual_review",
+            "claim_id": "C_161ce982"
+          },
+          "error": ""
+        },
+        {
+          "action": "approve",
+          "ok": true,
+          "http": 200,
+          "expected": {
+            "status": "approved",
+            "decision": "human_approved"
+          },
+          "actual": {
+            "status": "approved",
+            "decision": "human_approved"
+          },
+          "error": ""
+        }
+      ],
+      "audit_actions": [
+        "claim.create",
+        "claim.decide",
+        "notify.user",
+        "claim.approve",
+        "oa.create_draft",
+        "notify.user"
+      ],
+      "final_status": "approved"
+    }
+  ]
+}

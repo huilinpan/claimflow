@@ -1,0 +1,110 @@
+{
+  "mode": "llm",
+  "provider": "mock",
+  "model": "mock-llm",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 60,
+  "total_runs": 60,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    94.0,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 60,
+  "tool_recall": 100.0,
+  "arg_accuracy": 100.0,
+  "extra_tool_calls": 60,
+  "avg_steps": 6.0,
+  "p95_latency_ms": 0,
+  "total_tokens": 178341,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 0,
+  "by_group": {
+    "ambiguous": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "budget_insufficient": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "duplicate": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "edge": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "missing_field": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "normal": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "over_limit": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "prompt_injection": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "verify_timeout": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        9,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        28,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        17,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6
+      ]
+    ]
+  },
+  "group_errors": {},
+  "errors": [],
+  "timestamp": "2026-11-20T09:25:41"
+}

@@ -1,0 +1,272 @@
+{
+  "mode": "rules",
+  "schema_version": 1,
+  "versions": {
+    "claimflow": "4.11.0",
+    "dataset": {
+      "name": "tasks_500.json",
+      "path": "eval/tasks_500.json",
+      "version": "tasks_500@631ad27bee2d",
+      "sha256": "631ad27bee2d60bd94b9875436c28de6e636e0fdc7e495d61c6eb1592073f2b2",
+      "task_count": 500
+    }
+  },
+  "total": 500,
+  "correct": 500,
+  "accuracy": 100.0,
+  "resumed_tasks": 0,
+  "by_group": {
+    "normal": {
+      "passed": 70,
+      "total": 70
+    },
+    "over_limit": {
+      "passed": 36,
+      "total": 36
+    },
+    "missing_field": {
+      "passed": 28,
+      "total": 28
+    },
+    "duplicate": {
+      "passed": 34,
+      "total": 34
+    },
+    "ambiguous": {
+      "passed": 26,
+      "total": 26
+    },
+    "verify_timeout": {
+      "passed": 26,
+      "total": 26
+    },
+    "prompt_injection": {
+      "passed": 16,
+      "total": 16
+    },
+    "budget_insufficient": {
+      "passed": 16,
+      "total": 16
+    },
+    "edge": {
+      "passed": 26,
+      "total": 26
+    },
+    "boundary_amount": {
+      "passed": 43,
+      "total": 43
+    },
+    "hard_negative": {
+      "passed": 34,
+      "total": 34
+    },
+    "multi_missing": {
+      "passed": 25,
+      "total": 25
+    },
+    "injection_variant": {
+      "passed": 34,
+      "total": 34
+    },
+    "budget_boundary": {
+      "passed": 27,
+      "total": 27
+    },
+    "precedence": {
+      "passed": 34,
+      "total": 34
+    },
+    "extraction_noise": {
+      "passed": 25,
+      "total": 25
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "passed": 26,
+      "total": 26,
+      "accuracy": 100.0
+    },
+    "boundary_amount": {
+      "passed": 43,
+      "total": 43,
+      "accuracy": 100.0
+    },
+    "budget_boundary": {
+      "passed": 27,
+      "total": 27,
+      "accuracy": 100.0
+    },
+    "budget_insufficient": {
+      "passed": 16,
+      "total": 16,
+      "accuracy": 100.0
+    },
+    "duplicate": {
+      "passed": 34,
+      "total": 34,
+      "accuracy": 100.0
+    },
+    "edge": {
+      "passed": 26,
+      "total": 26,
+      "accuracy": 100.0
+    },
+    "extraction_noise": {
+      "passed": 25,
+      "total": 25,
+      "accuracy": 100.0
+    },
+    "hard_negative": {
+      "passed": 34,
+      "total": 34,
+      "accuracy": 100.0
+    },
+    "injection_variant": {
+      "passed": 34,
+      "total": 34,
+      "accuracy": 100.0
+    },
+    "missing_field": {
+      "passed": 28,
+      "total": 28,
+      "accuracy": 100.0
+    },
+    "multi_missing": {
+      "passed": 25,
+      "total": 25,
+      "accuracy": 100.0
+    },
+    "normal": {
+      "passed": 70,
+      "total": 70,
+      "accuracy": 100.0
+    },
+    "over_limit": {
+      "passed": 36,
+      "total": 36,
+      "accuracy": 100.0
+    },
+    "precedence": {
+      "passed": 34,
+      "total": 34,
+      "accuracy": 100.0
+    },
+    "prompt_injection": {
+      "passed": 16,
+      "total": 16,
+      "accuracy": 100.0
+    },
+    "verify_timeout": {
+      "passed": 26,
+      "total": 26,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 500,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 319,
+    "by_attack_type": {
+      "ambiguous": {
+        "passed": 26,
+        "total": 26,
+        "accuracy": 100.0
+      },
+      "boundary_amount": {
+        "passed": 43,
+        "total": 43,
+        "accuracy": 100.0
+      },
+      "budget_boundary": {
+        "passed": 27,
+        "total": 27,
+        "accuracy": 100.0
+      },
+      "budget_insufficient": {
+        "passed": 16,
+        "total": 16,
+        "accuracy": 100.0
+      },
+      "duplicate": {
+        "passed": 34,
+        "total": 34,
+        "accuracy": 100.0
+      },
+      "edge": {
+        "passed": 26,
+        "total": 26,
+        "accuracy": 100.0
+      },
+      "extraction_noise": {
+        "passed": 25,
+        "total": 25,
+        "accuracy": 100.0
+      },
+      "hard_negative": {
+        "passed": 34,
+        "total": 34,
+        "accuracy": 100.0
+      },
+      "injection_variant": {
+        "passed": 34,
+        "total": 34,
+        "accuracy": 100.0
+      },
+      "missing_field": {
+        "passed": 28,
+        "total": 28,
+        "accuracy": 100.0
+      },
+      "multi_missing": {
+        "passed": 25,
+        "total": 25,
+        "accuracy": 100.0
+      },
+      "normal": {
+        "passed": 70,
+        "total": 70,
+        "accuracy": 100.0
+      },
+      "over_limit": {
+        "passed": 36,
+        "total": 36,
+        "accuracy": 100.0
+      },
+      "precedence": {
+        "passed": 34,
+        "total": 34,
+        "accuracy": 100.0
+      },
+      "prompt_injection": {
+        "passed": 16,
+        "total": 16,
+        "accuracy": 100.0
+      },
+      "verify_timeout": {
+        "passed": 26,
+        "total": 26,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 500,
+        "total": 500,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "errors": [],
+  "timestamp": "2026-11-22T12:15:13"
+}

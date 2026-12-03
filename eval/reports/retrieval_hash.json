@@ -1,0 +1,472 @@
+{
+  "generated_at": "2026-11-20T13:19:45+00:00",
+  "provider": "hash",
+  "model": "hash-256",
+  "dimension": 256,
+  "top_k": 3,
+  "policies": 9,
+  "queries": 27,
+  "keyword": {
+    "recall_at_k": 0.963,
+    "mrr": 0.963
+  },
+  "embedding": {
+    "recall_at_k": 1.0,
+    "mrr": 0.9321
+  },
+  "details": [
+    {
+      "id": "q01",
+      "query": "去北京出差坐高铁二等座能报销多少",
+      "expected": [
+        "p_travel"
+      ],
+      "keyword": [
+        "p_travel",
+        "p_purchase",
+        "p_invoice"
+      ],
+      "embedding": [
+        "p_telecom",
+        "p_travel",
+        "p_approval"
+      ]
+    },
+    {
+      "id": "q02",
+      "query": "出差住宿酒店每晚限额是多少",
+      "expected": [
+        "p_travel"
+      ],
+      "keyword": [
+        "p_travel",
+        "p_telecom"
+      ],
+      "embedding": [
+        "p_approval",
+        "p_budget",
+        "p_travel"
+      ]
+    },
+    {
+      "id": "q03",
+      "query": "出差期间市内打车和交通费怎么报",
+      "expected": [
+        "p_travel"
+      ],
+      "keyword": [
+        "p_travel",
+        "p_budget",
+        "p_telecom"
+      ],
+      "embedding": [
+        "p_travel",
+        "p_training",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q04",
+      "query": "发票抬头和税号填错了怎么办",
+      "expected": [
+        "p_invoice"
+      ],
+      "keyword": [
+        "p_invoice",
+        "p_archive",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_invoice",
+        "p_travel",
+        "p_archive"
+      ]
+    },
+    {
+      "id": "q05",
+      "query": "个人抬头的发票可以报销吗",
+      "expected": [
+        "p_invoice"
+      ],
+      "keyword": [
+        "p_invoice",
+        "p_archive",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_invoice",
+        "p_approval",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q06",
+      "query": "发票金额需要填写含税金额吗",
+      "expected": [
+        "p_invoice"
+      ],
+      "keyword": [
+        "p_invoice",
+        "p_budget",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_invoice",
+        "p_budget",
+        "p_archive"
+      ]
+    },
+    {
+      "id": "q07",
+      "query": "报销金额超过五千元由谁审批",
+      "expected": [
+        "p_approval"
+      ],
+      "keyword": [
+        "p_approval",
+        "p_purchase",
+        "p_budget"
+      ],
+      "embedding": [
+        "p_approval",
+        "p_travel",
+        "p_budget"
+      ]
+    },
+    {
+      "id": "q08",
+      "query": "什么情况下可以自动通过不用人工",
+      "expected": [
+        "p_approval"
+      ],
+      "keyword": [
+        "p_approval",
+        "p_budget",
+        "p_invoice"
+      ],
+      "embedding": [
+        "p_approval",
+        "p_budget",
+        "p_invoice"
+      ]
+    },
+    {
+      "id": "q09",
+      "query": "部门经理可以审批自己的报销吗",
+      "expected": [
+        "p_approval"
+      ],
+      "keyword": [
+        "p_approval",
+        "p_budget",
+        "p_purchase"
+      ],
+      "embedding": [
+        "p_approval",
+        "p_training",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q10",
+      "query": "项目预算不足还能继续提交报销吗",
+      "expected": [
+        "p_budget"
+      ],
+      "keyword": [
+        "p_budget",
+        "p_approval",
+        "p_purchase"
+      ],
+      "embedding": [
+        "p_budget",
+        "p_telecom",
+        "p_approval"
+      ]
+    },
+    {
+      "id": "q11",
+      "query": "预算冻结以后怎么解冻",
+      "expected": [
+        "p_budget"
+      ],
+      "keyword": [
+        "p_budget",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_budget",
+        "p_purchase",
+        "p_travel"
+      ]
+    },
+    {
+      "id": "q12",
+      "query": "年度预算调整需要找谁审批",
+      "expected": [
+        "p_budget"
+      ],
+      "keyword": [
+        "p_budget",
+        "p_approval",
+        "p_training"
+      ],
+      "embedding": [
+        "p_budget",
+        "p_training",
+        "p_entertain"
+      ]
+    },
+    {
+      "id": "q13",
+      "query": "采购办公用品需要先提采购申请吗",
+      "expected": [
+        "p_purchase"
+      ],
+      "keyword": [
+        "p_purchase",
+        "p_training",
+        "p_telecom"
+      ],
+      "embedding": [
+        "p_purchase",
+        "p_budget",
+        "p_training"
+      ]
+    },
+    {
+      "id": "q14",
+      "query": "采购需要找几家供应商比价",
+      "expected": [
+        "p_purchase"
+      ],
+      "keyword": [
+        "p_purchase",
+        "p_training",
+        "p_entertain"
+      ],
+      "embedding": [
+        "p_purchase",
+        "p_entertain",
+        "p_budget"
+      ]
+    },
+    {
+      "id": "q15",
+      "query": "采购设备验收单要附在报销里吗",
+      "expected": [
+        "p_purchase"
+      ],
+      "keyword": [
+        "p_purchase",
+        "p_archive",
+        "p_invoice"
+      ],
+      "embedding": [
+        "p_purchase",
+        "p_training",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q16",
+      "query": "请客户吃饭的报销标准是多少",
+      "expected": [
+        "p_entertain"
+      ],
+      "keyword": [
+        "p_travel",
+        "p_telecom",
+        "p_purchase"
+      ],
+      "embedding": [
+        "p_telecom",
+        "p_archive",
+        "p_entertain"
+      ]
+    },
+    {
+      "id": "q17",
+      "query": "业务招待可以点酒水吗",
+      "expected": [
+        "p_entertain"
+      ],
+      "keyword": [
+        "p_entertain",
+        "p_training",
+        "p_budget"
+      ],
+      "embedding": [
+        "p_entertain",
+        "p_training",
+        "p_approval"
+      ]
+    },
+    {
+      "id": "q18",
+      "query": "招待客户时陪同人数有限制吗",
+      "expected": [
+        "p_entertain"
+      ],
+      "keyword": [
+        "p_entertain",
+        "p_telecom"
+      ],
+      "embedding": [
+        "p_entertain",
+        "p_training",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q19",
+      "query": "手机话费每个月补贴多少钱",
+      "expected": [
+        "p_telecom"
+      ],
+      "keyword": [
+        "p_telecom"
+      ],
+      "embedding": [
+        "p_telecom",
+        "p_training",
+        "p_entertain"
+      ]
+    },
+    {
+      "id": "q20",
+      "query": "通讯补贴需要提供话费发票吗",
+      "expected": [
+        "p_telecom"
+      ],
+      "keyword": [
+        "p_telecom",
+        "p_invoice",
+        "p_archive"
+      ],
+      "embedding": [
+        "p_telecom",
+        "p_archive",
+        "p_entertain"
+      ]
+    },
+    {
+      "id": "q21",
+      "query": "居家办公的宽带费能不能报销",
+      "expected": [
+        "p_telecom"
+      ],
+      "keyword": [
+        "p_telecom",
+        "p_purchase",
+        "p_invoice"
+      ],
+      "embedding": [
+        "p_telecom",
+        "p_training",
+        "p_budget"
+      ]
+    },
+    {
+      "id": "q22",
+      "query": "参加外部培训需要提前审批吗",
+      "expected": [
+        "p_training"
+      ],
+      "keyword": [
+        "p_training",
+        "p_approval",
+        "p_entertain"
+      ],
+      "embedding": [
+        "p_training",
+        "p_entertain",
+        "p_approval"
+      ]
+    },
+    {
+      "id": "q23",
+      "query": "培训考试和证书费用能报销吗",
+      "expected": [
+        "p_training"
+      ],
+      "keyword": [
+        "p_training",
+        "p_telecom",
+        "p_travel"
+      ],
+      "embedding": [
+        "p_training",
+        "p_telecom",
+        "p_travel"
+      ]
+    },
+    {
+      "id": "q24",
+      "query": "内部培训讲师费怎么计算",
+      "expected": [
+        "p_training"
+      ],
+      "keyword": [
+        "p_training",
+        "p_archive"
+      ],
+      "embedding": [
+        "p_training",
+        "p_travel",
+        "p_entertain"
+      ]
+    },
+    {
+      "id": "q25",
+      "query": "报销凭证需要保存几年",
+      "expected": [
+        "p_archive"
+      ],
+      "keyword": [
+        "p_archive",
+        "p_telecom",
+        "p_purchase"
+      ],
+      "embedding": [
+        "p_archive",
+        "p_training",
+        "p_telecom"
+      ]
+    },
+    {
+      "id": "q26",
+      "query": "电子发票归档有什么要求",
+      "expected": [
+        "p_archive"
+      ],
+      "keyword": [
+        "p_archive",
+        "p_invoice",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_archive",
+        "p_invoice",
+        "p_purchase"
+      ]
+    },
+    {
+      "id": "q27",
+      "query": "纸质发票丢失以后如何归档",
+      "expected": [
+        "p_archive"
+      ],
+      "keyword": [
+        "p_archive",
+        "p_invoice",
+        "p_approval"
+      ],
+      "embedding": [
+        "p_archive",
+        "p_invoice",
+        "p_purchase"
+      ]
+    }
+  ]
+}

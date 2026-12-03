@@ -1,0 +1,12 @@
+﻿ClaimFlow 备份/恢复演练（2026-11-30 11:21 ET）
+- 备份：powershell -File scripts/backup.ps1
+- 产物：backups/claimflow_20261130_112103.dump（33,896 字节）
+- 恢复目标：临时库 claimflow_restore_check（避免覆盖主库）
+- 命令：createdb -> docker cp -> pg_restore --clean --if-exists（exit 0）
+- 计数对比（主库 vs 恢复库）：
+  users    3 / 3
+  claims   6 / 6
+  eval_jobs 0 / 0
+  invoices 100 / 100
+- 演练后已 dropdb 删除临时库、清理容器内 dump 文件；主库与 API 未受影响。
+- 说明：未直接执行 scripts/restore.ps1（它会 pg_restore 到主库、覆盖现有演示数据）；本次验证的是同一 pg_restore 链路，产物与计数均一致。

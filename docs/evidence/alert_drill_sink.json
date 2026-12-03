@@ -1,0 +1,145 @@
+﻿{
+  "count": 3,
+  "alerts": [
+    {
+      "received_at": "2026-11-30T13:50:17+00:00",
+      "status": "resolved",
+      "group_key": "{}:{alertname=\"ClaimFlowApiDown\", severity=\"critical\"}",
+      "alert_count": 1,
+      "message": "[RESOLVED] ClaimFlow 告警（1 条）\n- ClaimFlowApiDown [critical] ClaimFlow API 不可达\n  Prometheus 已连续 1 分钟抓不到 API 指标。",
+      "payload": {
+        "receiver": "claimflow-webhook",
+        "status": "resolved",
+        "alerts": [
+          {
+            "status": "resolved",
+            "labels": {
+              "alertname": "ClaimFlowApiDown",
+              "instance": "api:8000",
+              "job": "claimflow-api",
+              "severity": "critical"
+            },
+            "annotations": {
+              "description": "Prometheus 已连续 1 分钟抓不到 API 指标。",
+              "summary": "ClaimFlow API 不可达"
+            },
+            "startsAt": "2026-11-30T13:49:06.563Z",
+            "endsAt": "2026-11-30T13:50:06.563Z",
+            "generatorURL": "http://4bb15c31a31a:9090/graph?g0.expr=up%7Bjob%3D%22claimflow-api%22%7D+%3D%3D+0&g0.tab=1",
+            "fingerprint": "b5539a4db0bb0443"
+          }
+        ],
+        "groupLabels": {
+          "alertname": "ClaimFlowApiDown",
+          "severity": "critical"
+        },
+        "commonLabels": {
+          "alertname": "ClaimFlowApiDown",
+          "instance": "api:8000",
+          "job": "claimflow-api",
+          "severity": "critical"
+        },
+        "commonAnnotations": {
+          "description": "Prometheus 已连续 1 分钟抓不到 API 指标。",
+          "summary": "ClaimFlow API 不可达"
+        },
+        "externalURL": "http://localhost:9093",
+        "version": "4",
+        "groupKey": "{}:{alertname=\"ClaimFlowApiDown\", severity=\"critical\"}",
+        "truncatedAlerts": 0
+      }
+    },
+    {
+      "received_at": "2026-11-30T13:49:18+00:00",
+      "status": "firing",
+      "group_key": "{}:{alertname=\"ClaimFlowApiDown\", severity=\"critical\"}",
+      "alert_count": 1,
+      "message": "[FIRING] ClaimFlow 告警（1 条）\n- ClaimFlowApiDown [critical] ClaimFlow API 不可达\n  Prometheus 已连续 1 分钟抓不到 API 指标。",
+      "payload": {
+        "receiver": "claimflow-webhook",
+        "status": "firing",
+        "alerts": [
+          {
+            "status": "firing",
+            "labels": {
+              "alertname": "ClaimFlowApiDown",
+              "instance": "api:8000",
+              "job": "claimflow-api",
+              "severity": "critical"
+            },
+            "annotations": {
+              "description": "Prometheus 已连续 1 分钟抓不到 API 指标。",
+              "summary": "ClaimFlow API 不可达"
+            },
+            "startsAt": "2026-11-30T13:49:06.563Z",
+            "endsAt": "0001-01-01T00:00:00Z",
+            "generatorURL": "http://4bb15c31a31a:9090/graph?g0.expr=up%7Bjob%3D%22claimflow-api%22%7D+%3D%3D+0&g0.tab=1",
+            "fingerprint": "b5539a4db0bb0443"
+          }
+        ],
+        "groupLabels": {
+          "alertname": "ClaimFlowApiDown",
+          "severity": "critical"
+        },
+        "commonLabels": {
+          "alertname": "ClaimFlowApiDown",
+          "instance": "api:8000",
+          "job": "claimflow-api",
+          "severity": "critical"
+        },
+        "commonAnnotations": {
+          "description": "Prometheus 已连续 1 分钟抓不到 API 指标。",
+          "summary": "ClaimFlow API 不可达"
+        },
+        "externalURL": "http://localhost:9093",
+        "version": "4",
+        "groupKey": "{}:{alertname=\"ClaimFlowApiDown\", severity=\"critical\"}",
+        "truncatedAlerts": 0
+      }
+    },
+    {
+      "received_at": "2026-11-30T11:24:37+00:00",
+      "status": "firing",
+      "group_key": "{}:{alertname=\"ClaimFlowWatchdog\", severity=\"info\"}",
+      "alert_count": 1,
+      "message": "[FIRING] ClaimFlow 告警（1 条）\n- ClaimFlowWatchdog [info] ClaimFlow 告警链路正常\n  这是一条常驻测试告警，用于确认 Prometheus → Alertmanager → alert-sink 链路可用。",
+      "payload": {
+        "receiver": "claimflow-webhook",
+        "status": "firing",
+        "alerts": [
+          {
+            "status": "firing",
+            "labels": {
+              "alertname": "ClaimFlowWatchdog",
+              "severity": "info"
+            },
+            "annotations": {
+              "description": "这是一条常驻测试告警，用于确认 Prometheus → Alertmanager → alert-sink 链路可用。",
+              "summary": "ClaimFlow 告警链路正常"
+            },
+            "startsAt": "2026-11-30T07:37:51.563Z",
+            "endsAt": "0001-01-01T00:00:00Z",
+            "generatorURL": "http://4bb15c31a31a:9090/graph?g0.expr=vector%281%29&g0.tab=1",
+            "fingerprint": "3a72fa12b38c8ed2"
+          }
+        ],
+        "groupLabels": {
+          "alertname": "ClaimFlowWatchdog",
+          "severity": "info"
+        },
+        "commonLabels": {
+          "alertname": "ClaimFlowWatchdog",
+          "severity": "info"
+        },
+        "commonAnnotations": {
+          "description": "这是一条常驻测试告警，用于确认 Prometheus → Alertmanager → alert-sink 链路可用。",
+          "summary": "ClaimFlow 告警链路正常"
+        },
+        "externalURL": "http://localhost:9093",
+        "version": "4",
+        "groupKey": "{}:{alertname=\"ClaimFlowWatchdog\", severity=\"info\"}",
+        "truncatedAlerts": 0
+      }
+    }
+  ]
+}

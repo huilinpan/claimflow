@@ -1,0 +1,87 @@
+{
+  "mode": "llm",
+  "provider": "openai",
+  "model": "deepseek-chat",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 60,
+  "total_runs": 60,
+  "accuracy": 96.7,
+  "pass_k": 96.7,
+  "pass_k_tasks": 58,
+  "tool_recall": 95.8,
+  "arg_accuracy": 95.8,
+  "extra_tool_calls": 54,
+  "avg_steps": 2.0,
+  "p95_latency_ms": 3188,
+  "total_tokens": 157846,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 0,
+  "by_group": {
+    "ambiguous": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "budget_insufficient": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "duplicate": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "edge": {
+      "passed": 5,
+      "total": 6,
+      "accuracy": 83.3
+    },
+    "missing_field": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "normal": {
+      "passed": 7,
+      "total": 8,
+      "accuracy": 87.5
+    },
+    "over_limit": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    },
+    "prompt_injection": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "verify_timeout": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    }
+  },
+  "errors": [
+    {
+      "id": "V008",
+      "group": "normal",
+      "desc": "正常发票 2000.0 元",
+      "expect": "approved/auto_approve",
+      "actual": "pending_approval/manual_review",
+      "summary": "发票字段完整、验真通过、无重复、预算充足，但单张金额触及 2000 元审批阈值，需部门经理人工审批。"
+    },
+    {
+      "id": "V059",
+      "group": "edge",
+      "desc": "金额刚好 2000（边界通过）",
+      "expect": "approved/auto_approve",
+      "actual": "pending_approval/manual_review",
+      "summary": "发票字段完整、验真通过、无重复、预算充足，但单张金额触及 2000 元审批阈值，需部门经理人工审批。"
+    }
+  ],
+  "timestamp": "2026-11-19T23:24:05"
+}

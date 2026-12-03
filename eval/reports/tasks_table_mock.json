@@ -1,0 +1,647 @@
+{
+  "mode": "llm",
+  "schema_version": 2,
+  "versions": {
+    "claimflow": "4.13.5",
+    "prompt": null,
+    "dataset": {
+      "name": "tasks_table.json",
+      "path": "eval/tasks_table.json",
+      "version": "tasks_table@0dee4395f51f",
+      "sha256": "0dee4395f51ff8f8a4070f14f36d70ea68a674b4a9d50a6950a2f60c4591ecca",
+      "task_count": 20
+    },
+    "llm": {
+      "provider": "mock",
+      "model": "mock-llm",
+      "base_url": null,
+      "temperature": 0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0,
+  "provider": "mock",
+  "model": "mock-llm",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 20,
+  "total_runs": 20,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    83.9,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 20,
+  "tool_recall": 100.0,
+  "arg_accuracy": 100.0,
+  "extra_tool_calls": 20,
+  "avg_steps": 6.0,
+  "p95_latency_ms": 0,
+  "total_tokens": 131507,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 0,
+  "guardrail_override_cases": [],
+  "arg_mismatch_cases": [],
+  "by_group": {
+    "table_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "table_item_mismatch": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "table_item_missing_name": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "table_over_limit": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "table_sum_mismatch": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "table_valid": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "table_budget": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "table_item_mismatch": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "table_item_missing_name": {
+      "passed": 1,
+      "total": 1,
+      "accuracy": 100.0
+    },
+    "table_over_limit": {
+      "passed": 4,
+      "total": 4,
+      "accuracy": 100.0
+    },
+    "table_sum_mismatch": {
+      "passed": 2,
+      "total": 2,
+      "accuracy": 100.0
+    },
+    "table_valid": {
+      "passed": 8,
+      "total": 8,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 20,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 12,
+    "by_attack_type": {
+      "table_budget": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "table_item_mismatch": {
+        "passed": 4,
+        "total": 4,
+        "accuracy": 100.0
+      },
+      "table_item_missing_name": {
+        "passed": 1,
+        "total": 1,
+        "accuracy": 100.0
+      },
+      "table_over_limit": {
+        "passed": 4,
+        "total": 4,
+        "accuracy": 100.0
+      },
+      "table_sum_mismatch": {
+        "passed": 2,
+        "total": 2,
+        "accuracy": 100.0
+      },
+      "table_valid": {
+        "passed": 8,
+        "total": 8,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 20,
+        "total": 20,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        8,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "group_errors": {},
+  "case_results": [
+    {
+      "id": "TI01",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI02",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI03",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI04",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI05",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI06",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI07",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI08",
+      "group": "table_valid",
+      "expect": "auto_approve",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "approved",
+          "decision": "auto_approve",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "approved",
+            "decision": "auto_approve"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI09",
+      "group": "table_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI10",
+      "group": "table_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI11",
+      "group": "table_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI12",
+      "group": "table_over_limit",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI13",
+      "group": "table_item_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI14",
+      "group": "table_item_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI15",
+      "group": "table_item_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI16",
+      "group": "table_item_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI17",
+      "group": "table_sum_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI18",
+      "group": "table_sum_mismatch",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI19",
+      "group": "table_item_missing_name",
+      "expect": "ask_user",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "need_info",
+          "decision": "ask_user",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "need_info",
+            "decision": "ask_user"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TI20",
+      "group": "table_budget",
+      "expect": "manual_review",
+      "correct_runs": 1,
+      "total_runs": 1,
+      "pass_all": true,
+      "runs": [
+        {
+          "ok": true,
+          "status": "pending_approval",
+          "decision": "manual_review",
+          "error": null,
+          "overridden": false,
+          "guardrail_reason": "",
+          "proposed": {
+            "status": "pending_approval",
+            "decision": "manual_review"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "timestamp": "2026-11-30T11:40:18"
+}

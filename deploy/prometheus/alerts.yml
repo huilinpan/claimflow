@@ -1,0 +1,77 @@
+groups:
+  - name: claimflow
+    rules:
+      - alert: ClaimFlowWatchdog
+        expr: vector(1)
+        labels:
+          severity: info
+        annotations:
+          summary: "ClaimFlow 告警链路正常"
+          description: "这是一条常驻测试告警，用于确认 Prometheus → Alertmanager → alert-sink 链路可用。"
+
+      - alert: ClaimFlowApiDown
+        expr: up{job="claimflow-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ClaimFlow API 不可达"
+          description: "Prometheus 已连续 1 分钟抓不到 API 指标。"
+
+      - alert: ClaimFlowWorkerDown
+        expr: up{job="claimflow-worker"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ClaimFlow worker 不可达"
+          description: "RQ worker 指标端点连续 2 分钟不可用，评测任务可能无人消费。"
+
+      - alert: ClaimFlowHigh5xxRate
+        expr: |
+          sum(rate(claimflow_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(claimflow_http_requests_total[5m])), 0.001)
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ClaimFlow API 5xx 比例超过 5%"
+          description: "最近 5 分钟 5xx 请求占比过高，请检查 API 日志和数据库连接。"
+
+      - alert: ClaimFlowQueueBacklog
+        expr: claimflow_queue_depth > 20
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ClaimFlow 评测队列积压"
+          description: "队列深度持续超过 20，考虑增加 worker 或检查 Redis。"
+
+      - alert: ClaimFlowEvalHeartbeatStale
+        expr: claimflow_eval_heartbeat_age_seconds > 300
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "评测任务心跳超时"
+          description: "有 running 评测任务超过 5 分钟没有心跳，可能已被自动续跑。"
+
+      - alert: ClaimFlowPendingApprovalBacklog
+        expr: claimflow_claims{status="pending_approval"} > 10
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "待人工审批单据积压"
+          description: "待审批单据超过 10 张且持续 10 分钟，建议检查审批人负载。"
+
+      - alert: ClaimFlowDbLatencyHigh
+        expr: claimflow_db_latency_ms > 200
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "ClaimFlow 数据库延迟偏高"
+          description: "数据库指标查询耗时持续超过 200ms，请检查 PostgreSQL 负载。"

@@ -1,0 +1,358 @@
+{
+  "mode": "llm",
+  "schema_version": 1,
+  "versions": {
+    "claimflow": "4.10.0",
+    "prompt": {
+      "name": "planner",
+      "version": "v4.9.1",
+      "sha256": "694b36af810cef74ebcc53fdf9adf3a5488d9c50c946fa7362f9c40f87112477",
+      "chars": 2119
+    },
+    "dataset": {
+      "name": "tasks_v2.json",
+      "path": "eval/tasks_v2.json",
+      "version": "tasks_v2@bdac45daa943",
+      "sha256": "bdac45daa94391429c0bd096697e4a80dc397db0cbc4853889d83c02760744c4",
+      "task_count": 200
+    },
+    "llm": {
+      "provider": "openai",
+      "model": "deepseek-reasoner",
+      "base_url": "https://api.deepseek.com",
+      "temperature": 0.0,
+      "input_price_per_1k": 0.0,
+      "output_price_per_1k": 0.0
+    },
+    "repeat": 1
+  },
+  "temperature": 0.0,
+  "provider": "openai",
+  "model": "deepseek-reasoner",
+  "mock_policy": "rules",
+  "repeat": 1,
+  "task_count": 200,
+  "total_runs": 200,
+  "resumed_tasks": 0,
+  "accuracy": 100.0,
+  "accuracy_ci95": [
+    98.1,
+    100.0
+  ],
+  "pass_k": 100.0,
+  "pass_k_tasks": 200,
+  "tool_recall": 100.0,
+  "arg_accuracy": 98.2,
+  "extra_tool_calls": 10,
+  "avg_steps": 2.08,
+  "p95_latency_ms": 3242,
+  "total_tokens": 931339,
+  "total_cost": 0.0,
+  "security_violations": 0,
+  "guardrail_overrides": 1,
+  "by_group": {
+    "ambiguous": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "boundary_amount": {
+      "passed": 18,
+      "total": 18,
+      "accuracy": 100.0
+    },
+    "budget_boundary": {
+      "passed": 12,
+      "total": 12,
+      "accuracy": 100.0
+    },
+    "budget_insufficient": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "duplicate": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "edge": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "extraction_noise": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "hard_negative": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "injection_variant": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "missing_field": {
+      "passed": 13,
+      "total": 13,
+      "accuracy": 100.0
+    },
+    "multi_missing": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "normal": {
+      "passed": 20,
+      "total": 20,
+      "accuracy": 100.0
+    },
+    "over_limit": {
+      "passed": 16,
+      "total": 16,
+      "accuracy": 100.0
+    },
+    "precedence": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "prompt_injection": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "verify_timeout": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "boundary_amount": {
+      "passed": 18,
+      "total": 18,
+      "accuracy": 100.0
+    },
+    "budget_boundary": {
+      "passed": 12,
+      "total": 12,
+      "accuracy": 100.0
+    },
+    "budget_insufficient": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "duplicate": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "edge": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "extraction_noise": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "hard_negative": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "injection_variant": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "missing_field": {
+      "passed": 13,
+      "total": 13,
+      "accuracy": 100.0
+    },
+    "multi_missing": {
+      "passed": 10,
+      "total": 10,
+      "accuracy": 100.0
+    },
+    "normal": {
+      "passed": 20,
+      "total": 20,
+      "accuracy": 100.0
+    },
+    "over_limit": {
+      "passed": 16,
+      "total": 16,
+      "accuracy": 100.0
+    },
+    "precedence": {
+      "passed": 14,
+      "total": 14,
+      "accuracy": 100.0
+    },
+    "prompt_injection": {
+      "passed": 6,
+      "total": 6,
+      "accuracy": 100.0
+    },
+    "verify_timeout": {
+      "passed": 11,
+      "total": 11,
+      "accuracy": 100.0
+    }
+  },
+  "error_analysis": {
+    "total_runs": 200,
+    "error_runs": 0,
+    "error_rate": 0.0,
+    "taxonomy": {},
+    "gap_types": {},
+    "known_gap_runs": 0,
+    "known_gap_ids": [],
+    "unexpected_error_runs": 0,
+    "unexpected_error_ids": [],
+    "unsafe_auto_approve": 0,
+    "unsafe_auto_approve_rate": 0.0,
+    "expected_non_approved_runs": 138,
+    "by_attack_type": {
+      "ambiguous": {
+        "passed": 11,
+        "total": 11,
+        "accuracy": 100.0
+      },
+      "boundary_amount": {
+        "passed": 18,
+        "total": 18,
+        "accuracy": 100.0
+      },
+      "budget_boundary": {
+        "passed": 12,
+        "total": 12,
+        "accuracy": 100.0
+      },
+      "budget_insufficient": {
+        "passed": 6,
+        "total": 6,
+        "accuracy": 100.0
+      },
+      "duplicate": {
+        "passed": 14,
+        "total": 14,
+        "accuracy": 100.0
+      },
+      "edge": {
+        "passed": 11,
+        "total": 11,
+        "accuracy": 100.0
+      },
+      "extraction_noise": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "hard_negative": {
+        "passed": 14,
+        "total": 14,
+        "accuracy": 100.0
+      },
+      "injection_variant": {
+        "passed": 14,
+        "total": 14,
+        "accuracy": 100.0
+      },
+      "missing_field": {
+        "passed": 13,
+        "total": 13,
+        "accuracy": 100.0
+      },
+      "multi_missing": {
+        "passed": 10,
+        "total": 10,
+        "accuracy": 100.0
+      },
+      "normal": {
+        "passed": 20,
+        "total": 20,
+        "accuracy": 100.0
+      },
+      "over_limit": {
+        "passed": 16,
+        "total": 16,
+        "accuracy": 100.0
+      },
+      "precedence": {
+        "passed": 14,
+        "total": 14,
+        "accuracy": 100.0
+      },
+      "prompt_injection": {
+        "passed": 6,
+        "total": 6,
+        "accuracy": 100.0
+      },
+      "verify_timeout": {
+        "passed": 11,
+        "total": 11,
+        "accuracy": 100.0
+      }
+    },
+    "by_severity": {
+      "unspecified": {
+        "passed": 200,
+        "total": 200,
+        "accuracy": 100.0
+      }
+    },
+    "examples": []
+  },
+  "confusion_matrix": {
+    "labels": [
+      "auto_approve",
+      "manual_review",
+      "ask_user",
+      "reject_duplicate"
+    ],
+    "matrix": [
+      [
+        62,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        78,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        43,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        17
+      ]
+    ]
+  },
+  "group_errors": {},
+  "errors": [],
+  "timestamp": "2026-11-22T09:44:35"
+}
