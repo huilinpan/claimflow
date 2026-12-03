@@ -7,7 +7,7 @@
 [![Tests](https://img.shields.io/badge/tests-138%20passed-brightgreen)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()
 
-在线 Demo：YOUR_DEMO_URL（账号：`u_emp / demo123`）
+在线 Demo：https://claimflow-tgd4.onrender.com/ui/ （账号 `u_emp`，演示密码 `demo123`；免费实例首次访问可能要等 30–60 秒）
 3 分钟演示视频：YOUR_VIDEO_URL
 架构说明：[docs/交付物_架构图.md](docs/交付物_架构图.md)
 
