@@ -2,7 +2,7 @@
 
 **企业费用报销审批 Agent：规则护栏 + LLM 工具调用 + 可审计状态机 + 可复现评测。**
 
-[![CI](https://github.com/kiton666/claimflow/actions/workflows/ci.yml/badge.svg)](https://github.com/kiton666/claimflow/actions)
+[![CI](https://github.com/huilinpan/claimflow/actions/workflows/ci.yml/badge.svg)](https://github.com/huilinpan/claimflow/actions)
 [![Python](https://img.shields.io/badge/Python-3.12-blue)]()
 [![Tests](https://img.shields.io/badge/tests-138%20passed-brightgreen)]()
 [![License](https://img.shields.io/badge/license-MIT-green)]()
@@ -52,7 +52,7 @@ flowchart LR
 ## 30 秒启动
 
 ```bash
-git clone https://github.com/kiton666/claimflow.git && cd claimflow
+git clone https://github.com/huilinpan/claimflow.git && cd claimflow
 docker compose up -d --build
 # API: http://127.0.0.1:8000  Swagger: /docs  UI: /ui/
 python main.py demo          # 规则评测 22/22 + 演示单
